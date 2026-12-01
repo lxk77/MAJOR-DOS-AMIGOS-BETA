@@ -1,0 +1,101 @@
+/* ================================================================
+   GLASSFX — botões de vidro (todo o jogo) + cantos futuristas
+   (partida ao vivo e telas de seleção: veto, escalação, táticas)
+   Camada final: sobrescreve as anteriores sem mexer nelas.
+   ================================================================ */
+@property --gb-a{syntax:"<angle>";inherits:false;initial-value:-75deg}
+@property --gb-s{syntax:"<percentage>";inherits:false;initial-value:0%}
+
+:root{
+  --gb-tint:255,255,255;
+}
+
+/* ---------- 1. BOTÃO DE VIDRO ---------- */
+/* aro: arco claro que "corre" pela borda */
+/* reflexo diagonal */
+
+/* principal: vidro tingido de verde-limão */
+
+/* ---------- 2. ÁREAS DE USO (campos, seletores, pílulas) ---------- */
+
+/* trilhos de segmentos = canaleta de vidro */
+.sic,.snav .sn{transition:background .25s,box-shadow .25s,transform .3s var(--ease-out)!important}
+@media (hover:hover) and (pointer:fine){
+.sic:hover,.snav .sn:hover{box-shadow:inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08)!important}}
+.snav .sn.on{box-shadow:inset 0 -.1em .1em rgba(255,255,255,.2),inset 0 0 0 1px rgba(var(--acc-rgb),0.3)!important}
+
+/* ---------- 3. CANTOS FUTURISTAS (partida + seleção) ----------
+   Usa corner-shape (Chrome/Edge 139+). Nos outros navegadores
+   tudo continua arredondado, como antes.                         */
+@supports (corner-shape:bevel){
+
+  /* --- partida ao vivo --- */
+
+  /* botões da partida (táticas, velocidade, chips) */
+  .tpop{border-radius:var(--r-md)!important;outline:1px solid rgba(255,255,255,.06);outline-offset:3px}
+
+  /* tempo técnico / clutch (decisões no meio da partida) */
+  .clbox,.ttteam,.ttodds,#pcard .pcbox,.pt,.pls{border-radius:var(--r-lg) var(--r-sm) var(--r-lg) var(--r-sm)!important}
+
+  /* --- seleção: veto de mapas --- */
+  .mtab::before,.mtab::after,.prow2::before,.prow2::after{}
+
+  /* --- seleção: escalação --- */
+  .mtab{border-radius:var(--r-md) var(--r-xs) var(--r-md) var(--r-xs)!important;transition:corner-shape .35s,border-radius .35s,transform .3s,box-shadow .3s!important}
+  @media (hover:hover) and (pointer:fine){
+  .mtab:hover{}}
+  .mtab.on{border-radius:var(--r-md)!important;box-shadow:none!important;outline:2px solid var(--hud);outline-offset:3px}
+  .posmap{border-radius:var(--r-md)!important}
+  .prow2{border-radius:var(--r-md) var(--r-xs) var(--r-md) var(--r-xs)!important;transition:corner-shape .3s,border-radius .3s,background .3s,border-color .3s!important}
+  @media (hover:hover) and (pointer:fine){
+  .prow2:hover{}}
+  .prow2.sel{border-radius:var(--r-md)!important;border-color:var(--hud-a)!important;background:rgba(var(--acc-rgb),0.06)!important}
+  .lgrid2 .rolebox select{border-radius:var(--r-sm)!important}
+  .fitp,.chs{border-radius:var(--r-sm)!important}
+}
+
+/* tipografia pixel nos rótulos de HUD (partida + seleção) */
+.lgrid2 .kicker,.ttbox .kicker{
+  font-family:var(--font-num)!important;font-weight:400!important;letter-spacing:.02em!important}
+.lgrid2 .kicker{color:var(--hud)!important}
+
+/* linhas de varredura discretas sobre mapa/radar */
+.posmap::before{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.posmap::before{z-index:1}
+
+@media(prefers-reduced-motion:reduce){
+  .mtab,.prow2{transition:none!important}
+}
+/* ---------- 4. TELA "PRONTO" (antes do mapa) ---------- */
+.rr2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,1fr);gap:14px;height:min(640px,calc(100vh - 190px));min-height:500px;margin-bottom:16px}
+.rr2.solo{grid-template-columns:minmax(0,1fr)}
+.rr2-hero{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:22px 26px 26px;border-radius:var(--r-lg);border:1px solid var(--line);background:#0e1014}
+.rr2-hero>.mapimg,.rr2-hero>svg{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;z-index:-2;transform:scale(1.02)}
+.rr2-hero>.mapbadge{position:absolute;right:20px;top:18px;width:52px;height:52px;object-fit:contain;z-index:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.rr2-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,9,11,0.55),rgba(8,9,11,0.05) 30%,rgba(8,9,11,0.6) 58%,rgba(8,9,11,0.95))}
+.rr2-k{align-self:flex-start;font:400 12px var(--pix);color:#e3e6ea;padding:6px 10px;border-radius:var(--r-sm);background:rgba(8,9,11,0.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1)}
+.rr2-body{display:grid;gap:14px}
+.rr2-map{margin:0;font:600 clamp(44px,6vw,76px)/.95 var(--font-display);letter-spacing:-.04em;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.rr2-vs{display:grid;grid-template-columns:auto minmax(80px,1fr) auto;align-items:center;gap:16px;padding:14px 16px;border-radius:var(--r-lg);background:rgba(14,16,20,0.6);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.1)}
+.rr2-t{display:flex;align-items:center;gap:10px;min-width:0}.rr2-t.b{flex-direction:row-reverse;text-align:right}
+.rr2-t b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.rr2-t span{font-size:12px;color:#a9aeb8}.rr2-t em{font-style:normal;color:#fff;font-weight:600}
+.rr2-bar{display:flex;height:6px;border-radius:var(--r-xs);overflow:hidden;gap:2px}.rr2-bar i{display:block;height:100%}.rr2-bar i:last-child{flex:1}
+.rr2-fav{margin:0;font-size:13.5px;color:#c8ccd3}
+.rr2-go{width:100%;height:56px!important;font-size:16px!important;font-weight:600!important;border-radius:var(--r-md)!important}
+.rr2-side{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;padding-right:2px}
+.rr2-p{display:grid;gap:12px;padding:16px;border-radius:var(--r-lg);background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.rr2-ph{display:flex;align-items:center;justify-content:space-between;gap:10px}.rr2-ph b{font-size:15px;font-weight:600}
+.rr2-ph.sub{padding-top:10px;border-top:1px solid var(--line)}.rr2-ph.sub b{font-size:14px}
+.rr2-edit{display:inline-flex!important;margin:0!important;min-height:32px!important;height:32px;padding:0 14px!important;font-size:13px!important}
+.rr2-line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rr2-line span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:var(--r-md);background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06);min-width:0;text-align:center}
+.rr2-line b{font-size:12.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rr2-line em{font-style:normal;font-size:10.5px;color:#a9aeb8;line-height:1.2}
+.rr2-line .av{width:36px!important;height:36px!important}
+.rr2-p .tacgrid{margin:0}
+@supports (corner-shape:bevel){.rr2-hero,.rr2-p{border-radius:var(--r-lg) var(--r-sm) var(--r-lg) var(--r-sm)}.rr2-vs{}.rr2-line span{border-radius:var(--r-md) var(--r-xs) var(--r-md) var(--r-xs)}.rr2-k{}}
+@media(max-width:980px){.rr2{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}.rr2-hero{min-height:460px}.rr2-side{overflow:visible}}
+@media(max-width:560px){.rr2-vs{grid-template-columns:1fr 1fr;gap:10px}.rr2-bar{grid-column:1/-1;order:3}.rr2-t b{max-width:110px;font-size:14px}.rr2-line{grid-template-columns:repeat(3,minmax(0,1fr))}.rr2-hero{padding:16px}}

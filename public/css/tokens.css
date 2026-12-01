@@ -1,0 +1,78 @@
+/* =====================================================================
+   MAJOR DOS AMIGOS: sistema visual único
+   Toda cor, fonte, raio e curva de movimento do jogo sai daqui.
+   As outras folhas só usam estes tokens.
+
+   Voz: editorial, calma, números grandes. A informação é o herói.
+   Movimento: transform/opacity, ease-out, abaixo de 300ms na interface
+   (referência: emilkowalski/skills).
+   ===================================================================== */
+:root{
+  color-scheme:dark;
+
+  /* --- tipografia: uma família (Inter), corte "Tight" pra títulos e números */
+  --font-ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Inter Tight","Inter",system-ui,sans-serif;
+  --font-num:"Inter Tight","Inter",system-ui,sans-serif;
+
+  --fs-xs:11px; --fs-sm:12.5px; --fs-md:14px; --fs-lg:17px;
+  --fs-xl:22px; --fs-2xl:32px; --fs-3xl:48px; --fs-4xl:clamp(48px,7vw,96px);
+
+  /* --- superfícies (cinza neutro levemente frio) */
+  --bg:#0a0b0d;
+  --s1:#111317;      /* cartão */
+  --s2:#171a1f;      /* cartão elevado / campo */
+  --s3:#20242b;      /* hover / selecionado */
+  --ink:#f4f5f7;
+  --mut:#979ca6;
+  --dim:#646a75;
+  --line:rgba(255,255,255,.08);
+  --line2:rgba(255,255,255,.14);
+
+  /* --- papéis de cor: times e alertas. Nada além disso é colorido. */
+  --ta:#ff8a3d;  --ta-rgb:255,138,61;    /* time A / TR */
+  --tb:#4da3ff;  --tb-rgb:77,163,255;    /* time B / CT */
+  --ok:#3ddc97;  --ok-rgb:61,220,151;
+  --warn:#ffc24d;--warn-rgb:255,194,77;
+  --bad:#ff5d5d; --bad-rgb:255,93,93;
+  /* destaque = cor do SEU time (o jogo troca via JS); laranja até lá */
+  --acc:#ff8a3d; --acc-rgb:255,138,61;
+  --acc-ink:#140a02;                      /* texto sobre o destaque */
+
+  /* --- raios: 4 tamanhos + pílula */
+  --r-xs:4px; --r-sm:10px; --r-md:14px; --r-lg:22px; --r-xl:32px; --r-pill:999px;
+
+  /* --- movimento */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --dur-press:140ms; --dur-fast:180ms; --dur-ui:240ms; --dur-big:420ms;
+
+  /* --- materiais: vidro só com motivo, e pouco blur */
+  --blur:blur(16px) saturate(140%);
+  --shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -24px rgba(0,0,0,.8);
+
+  /* --- nomes antigos (compatibilidade com as folhas do jogo) */
+  --acc2:color-mix(in srgb,var(--acc) 65%,#fff);
+  --lime:var(--acc); --hud:var(--acc); --hud-a:rgba(var(--acc-rgb),.55); --hud-line:var(--line);
+  --mint:var(--acc); --pink:var(--acc); --sun:var(--warn);
+  --lilac:var(--tb); --sky:color-mix(in srgb,var(--tb) 70%,#fff);
+  --good:var(--ok); --ct:var(--tb); --t:var(--warn);
+  --glass:rgba(17,19,23,.78); --glass2:rgba(255,255,255,.045); --glass3:rgba(255,255,255,.08);
+  --edge:var(--line); --edge2:var(--line2);
+  --r1:var(--r-sm); --r2:var(--r-md); --r3:var(--r-lg);
+  --ease:var(--ease-out); --spring:var(--ease-out);
+  --pix:var(--font-num);
+  --gb-ink:var(--ink);
+}
+
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-ui);font-variant-numeric:tabular-nums;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a,label,[role=button]{touch-action:manipulation}
+:focus-visible{outline:2px solid rgba(var(--acc-rgb),.85);outline-offset:2px}
+::selection{background:rgba(var(--acc-rgb),.35);color:#fff}
+
+/* Movimento reduzido: troca de opacidade/cor fica, deslocamento sai. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
